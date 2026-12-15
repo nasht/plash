@@ -2,7 +2,7 @@
 
 A wallpaper slideshow you run from the command line. Point it at a folder and it shows a different image on every screen, with a crossfade between images. It works on Linux, macOS and Windows.
 
-This is a fork of [sindresorhus/Plash](https://github.com/sindresorhus/Plash), Sindre Sorhus's macOS app that makes a website your desktop wallpaper. That repo no longer contains source code (the app is now closed-source), so the code here was written from scratch for a different job: showing a folder of local images. It isn't affiliated with or endorsed by the original Plash, and the icon in `Stuff/` belongs to it.
+It isn't affiliated with Sindre Sorhus's macOS app [Plash](https://sindresorhus.com/plash).
 
 ## Install
 
