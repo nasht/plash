@@ -1,0 +1,20 @@
+[project]
+name = "plash"
+version = "0.1.0"
+description = "Cross-platform wallpaper slideshow from a local folder, on every screen, with crossfade"
+requires-python = ">=3.9"
+dependencies = [
+    "pillow>=9.1",
+    "screeninfo>=0.8; sys_platform != 'darwin'",
+    "pyobjc-framework-Cocoa>=9; sys_platform == 'darwin'",
+]
+
+[project.scripts]
+plash = "plash:cli"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["plash"]

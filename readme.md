@@ -1,31 +1,49 @@
-<div align="center">
-	<a href="https://sindresorhus.com/plash">
-		<img src="Stuff/AppIcon-readme.png" width="200" height="200">
-	</a>
-	<h1>Plash</h1>
-	<p>
-		<b>Make any website your Mac desktop wallpaper</b>
-	</p>
-	<br>
-	<br>
-	<br>
-</div>
+# plash
 
-## Download
+A wallpaper slideshow you run from the command line. Point it at a folder and it shows a different image on every screen, with a crossfade between images. It works on Linux, macOS and Windows.
 
-[Get it here](https://sindresorhus.com/plash)
+This is a new tool. It shares only a name with Sindre Sorhus's closed-source macOS app Plash.
 
-## Where is the source code?
+## Install
 
-The app is no longer open-source. Despite initial hopes for community collaboration, the project received no contributions while facing challenges with App Store clones. The effort required to maintain it as open-source outweighed the benefits.
+```sh
+uv tool install .        # or: pipx install .  /  pip install .
+```
 
-Rest assured, the app remains actively developed. I will continue using GitHub issues for requests and bug reports.
+## Usage
 
-## Built with
+```sh
+plash ~/Pictures/wallpapers                  # change images every 5 min, 1 s crossfade, fill
+plash ~/Pictures -i 60 -f 2.5 -m fit --bg '#111'
+plash ~/Pictures --once                      # set one round and exit
+```
 
-- [Defaults](https://github.com/sindresorhus/Defaults) - Swifty and modern UserDefaults
-- [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts) - Add user-customizable global keyboard shortcuts to your macOS app
+| Option | Default | |
+|---|---|---|
+| `-i, --interval` | `300` | Seconds each image is shown |
+| `-f, --fade` | `1` | Crossfade length in seconds (`0` turns it off) |
+| `-m, --fit` | `fill` | `fill` (crop to cover), `fit` (letterbox), `stretch`, `center` (no scaling), `tile` |
+| `--bg` | `black` | Background colour behind `fit`, `center` and `tile` |
+| `--order` | `shuffle` | `shuffle` or `name` |
+| `--any-orientation` | off | By default, portrait screens get portrait images and landscape screens get landscape images |
 
-## Links
+The folder is searched recursively and rescanned after each round, so images you add are picked up. Images are rotated according to their EXIF data. If no image matches a screen's orientation, plash uses any image.
 
-- [More apps by me](https://sindresorhus.com/apps)
+## How it sets the wallpaper
+
+| Platform | Backend | Crossfade |
+|---|---|---|
+| macOS | NSWorkspace, one image per screen | stepped frames |
+| Windows | one image spanned across all monitors | stepped frames |
+| GNOME | `gsettings`, spanned | stepped frames |
+| Wayland (Hyprland, Sway, …) | [`swww`](https://github.com/LGFae/swww), one image per output | native |
+| Wayland without swww | `swaybg` | none, hard cut |
+| X11 | `feh`, spanned | stepped frames |
+
+KDE Plasma is not supported yet.
+
+## Test
+
+```sh
+python test_plash.py
+```
